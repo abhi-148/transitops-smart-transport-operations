@@ -1,10 +1,40 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Vehicles from "./pages/Vehicles";
+import Drivers from "./pages/Drivers";
+import Trips from "./pages/Trips";
+import Maintenance from "./pages/Maintenance";
+import Expenses from "./pages/Expenses";
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <h1 className="text-5xl font-bold text-purple-700">
-        TransitOps 🚛
-      </h1>
-    </div>
+    <Routes>
+      {/* Login */}
+      <Route path="/" element={<Login />} />
+
+      {/* Dashboard */}
+      <Route path="/dashboard" element={<Dashboard />} />
+
+      {/* Vehicles */}
+      <Route path="/vehicles" element={<Vehicles />} />
+
+      {/* Drivers */}
+      <Route path="/drivers" element={<Drivers />} />
+
+      {/* Trips */}
+      <Route path="/trips" element={<Trips />} />
+
+      {/* Maintenance */}
+      <Route path="/maintenance" element={<Maintenance />} />
+
+      {/* Expenses */}
+      <Route path="/expenses" element={<Expenses />} />
+
+      {/* Default Redirect */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

@@ -2,6 +2,10 @@ const express = require("express");
 const db = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
+const vehicleRoutes = require("./routes/vehicleRoutes");
+const driverRoutes = require("./routes/driverRoutes");
+const tripRoutes=require("./routes/tripRoutes");
+const maintenanceRoutes=require("./routes/maintenanceRoutes");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -14,6 +18,10 @@ app.use(express.json());
 // Routes AFTER middlewares
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/vehicles", vehicleRoutes);
+app.use("/api/drivers", driverRoutes);
+app.use("/api/trips",tripRoutes);
+app.use("/api/maintenance",maintenanceRoutes);
 
 app.get("/", (req, res) => {
   res.send("🚛 TransitOps Backend Running Successfully...");
