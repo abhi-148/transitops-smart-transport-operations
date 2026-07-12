@@ -9,6 +9,8 @@ import Maintenance from "./pages/Maintenance";
 import Expenses from "./pages/Expenses";
 import FuelLogs from "./pages/FuelLogs";
 import Reports from "./pages/Reports";
+import Documents from "./pages/Documents";
+import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -67,6 +69,7 @@ function App() {
   }
 />
 
+
       {/* Expenses */}
     <Route
   path="/expenses"
@@ -93,6 +96,24 @@ function App() {
   element={
     <ProtectedRoute>
       <Reports />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/documents"
+  element={
+    <ProtectedRoute>
+      <Documents />
+    </ProtectedRoute>
+  }
+/>
+
+<Route
+  path="/profile"
+  element={
+    <ProtectedRoute>
+      <Profile />
     </ProtectedRoute>
   }
 />

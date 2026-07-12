@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   FaTachometerAlt,
   FaTruck,
@@ -7,78 +7,175 @@ import {
   FaTools,
   FaMoneyBillWave,
   FaGasPump,
+  FaFolderOpen,
   FaSignOutAlt,
+  FaTimes,
 } from "react-icons/fa";
 
 const role = localStorage.getItem("role");
 
-function Sidebar() {
+function Sidebar({ open, setOpen }) {
+  const location = useLocation();
+
+  const menuClass = (path) =>
+    `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
+      location.pathname === path
+        ? "bg-white text-indigo-700 shadow-lg font-semibold"
+        : "hover:bg-indigo-600 hover:translate-x-1"
+    }`;
+
   return (
-    <div className="w-64 bg-indigo-700 text-white min-h-screen p-6">
-      <h1 className="text-2xl font-bold mb-8">TransitOps</h1>
+    <>
+      <div
+        className={`
+        fixed top-0 left-0 z-50
+        w-64 h-screen
+        bg-gradient-to-b from-indigo-800 to-indigo-600
+        text-white shadow-2xl
+        transform transition-transform duration-300
+        ${open ? "translate-x-0" : "-translate-x-full"}
+        lg:translate-x-0
+      `}
+      >
+        {/* Header */}
 
-      <nav className="space-y-4">
-        <Link className="flex items-center gap-3 hover:text-yellow-300" to="/dashboard">
-          <FaTachometerAlt /> Dashboard
-        </Link>
+        <div className="flex justify-between items-center p-6 border-b border-indigo-500">
 
-        {(role === "Admin" || role === "Fleet Manager") && (
-  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/vehicles">
-    <FaTruck /> Vehicles
-  </Link>
-)}
+          <div>
+            <h1 className="text-2xl font-bold">
+              🚛 TransitOps
+            </h1>
 
-       {(role === "Admin" || role === "Fleet Manager") && (
-  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/drivers">
-    <FaUserTie /> Drivers
-  </Link>
-)}
+            <p className="text-xs text-indigo-200 mt-1">
+              Smart Transport
+            </p>
+          </div>
 
-      {(role === "Admin" || role === "Fleet Manager") && (
-  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/trips">
-    <FaRoute /> Trips
-  </Link>
-)}
+          <button
+            className="lg:hidden text-2xl"
+            onClick={() => setOpen(false)}
+          >
+            <FaTimes />
+          </button>
 
-       {(role === "Admin" || role === "Safety Officer") && (
-  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/maintenance">
-    <FaTools /> Maintenance
-  </Link>
-)}
+        </div>
 
-       {(role === "Admin" || role === "Financial Analyst") && (
-  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/expenses">
-    <FaMoneyBillWave /> Expenses
-  </Link>
-)}
+        {/* Menu */}
 
-<Link
-  className="flex items-center gap-3 hover:text-yellow-300"
-  to="/fuel"
->
-  <FaGasPump /> Fuel Logs
-</Link>
+        <nav className="p-5 space-y-2">
 
-   {(role === "Admin" || role === "Financial Analyst") && (
-  <Link
-    className="flex items-center gap-3 hover:text-yellow-300"
-    to="/reports"
-  >
-    📊 Reports
-  </Link>
-)}
+          <Link
+            to="/dashboard"
+            className={menuClass("/dashboard")}
+            onClick={() => setOpen(false)}
+          >
+            <FaTachometerAlt />
+            Dashboard
+          </Link>
 
-        <button
-  onClick={() => {
-    localStorage.clear();
-    window.location.href = "/";
-  }}
-  className="flex items-center gap-3 mt-8 hover:text-red-300"
->
-  <FaSignOutAlt /> Logout
-</button>
-      </nav>
-    </div>
+          {(role === "Admin" || role === "Fleet Manager") && (
+            <Link
+              to="/vehicles"
+              className={menuClass("/vehicles")}
+              onClick={() => setOpen(false)}
+            >
+              <FaTruck />
+              Vehicles
+            </Link>
+          )}
+
+          {(role === "Admin" || role === "Fleet Manager") && (
+            <Link
+              to="/drivers"
+              className={menuClass("/drivers")}
+              onClick={() => setOpen(false)}
+            >
+              <FaUserTie />
+              Drivers
+            </Link>
+          )}
+
+          {(role === "Admin" || role === "Fleet Manager") && (
+            <Link
+              to="/trips"
+              className={menuClass("/trips")}
+              onClick={() => setOpen(false)}
+            >
+              <FaRoute />
+              Trips
+            </Link>
+          )}
+
+          {(role === "Admin" || role === "Safety Officer") && (
+            <Link
+              to="/maintenance"
+              className={menuClass("/maintenance")}
+              onClick={() => setOpen(false)}
+            >
+              <FaTools />
+              Maintenance
+            </Link>
+          )}
+
+          {(role === "Admin" || role === "Financial Analyst") && (
+            <Link
+              to="/expenses"
+              className={menuClass("/expenses")}
+              onClick={() => setOpen(false)}
+            >
+              <FaMoneyBillWave />
+              Expenses
+            </Link>
+          )}
+
+          <Link
+            to="/fuel"
+            className={menuClass("/fuel")}
+            onClick={() => setOpen(false)}
+          >
+            <FaGasPump />
+            Fuel Logs
+          </Link>
+
+          {(role === "Admin" || role === "Financial Analyst") && (
+            <Link
+              to="/reports"
+              className={menuClass("/reports")}
+              onClick={() => setOpen(false)}
+            >
+              📊 Reports
+            </Link>
+          )}
+
+          <Link
+            to="/documents"
+            className={menuClass("/documents")}
+            onClick={() => setOpen(false)}
+          >
+            <FaFolderOpen />
+            Documents
+          </Link>
+
+        </nav>
+
+        {/* Footer */}
+
+        <div className="absolute bottom-0 left-0 w-full p-5 border-t border-indigo-500">
+
+          <button
+            onClick={() => {
+              localStorage.clear();
+              window.location.href = "/";
+            }}
+            className="flex items-center justify-center gap-3 w-full bg-red-500 hover:bg-red-600 py-3 rounded-xl transition"
+          >
+            <FaSignOutAlt />
+            Logout
+          </button>
+
+        </div>
+      </div>
+    </>
   );
 }
 
