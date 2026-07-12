@@ -7,6 +7,8 @@ import Drivers from "./pages/Drivers";
 import Trips from "./pages/Trips";
 import Maintenance from "./pages/Maintenance";
 import Expenses from "./pages/Expenses";
+import Reports from "./pages/Reports";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -15,25 +17,78 @@ function App() {
       <Route path="/" element={<Login />} />
 
       {/* Dashboard */}
-      <Route path="/dashboard" element={<Dashboard />} />
+     <Route
+  path="/dashboard"
+  element={
+    <ProtectedRoute>
+      <Dashboard />
+    </ProtectedRoute>
+  }
+/>
 
       {/* Vehicles */}
-      <Route path="/vehicles" element={<Vehicles />} />
+    <Route
+  path="/vehicles"
+  element={
+    <ProtectedRoute>
+      <Vehicles />
+    </ProtectedRoute>
+  }
+/>
 
       {/* Drivers */}
-      <Route path="/drivers" element={<Drivers />} />
+     <Route
+  path="/drivers"
+  element={
+    <ProtectedRoute>
+      <Drivers />
+    </ProtectedRoute>
+  }
+/>
 
       {/* Trips */}
-      <Route path="/trips" element={<Trips />} />
+<Route
+  path="/trips"
+  element={
+    <ProtectedRoute>
+      <Trips />
+    </ProtectedRoute>
+  }
+/>
 
       {/* Maintenance */}
-      <Route path="/maintenance" element={<Maintenance />} />
+   <Route
+  path="/maintenance"
+  element={
+    <ProtectedRoute>
+      <Maintenance />
+    </ProtectedRoute>
+  }
+/>
 
       {/* Expenses */}
-      <Route path="/expenses" element={<Expenses />} />
+    <Route
+  path="/expenses"
+  element={
+    <ProtectedRoute>
+      <Expenses />
+    </ProtectedRoute>
+  }
+/>
 
       {/* Default Redirect */}
       <Route path="*" element={<Navigate to="/" replace />} />
+
+  <Route
+  path="/reports"
+  element={
+    <ProtectedRoute>
+      <Reports />
+    </ProtectedRoute>
+  }
+/>
+
+
     </Routes>
   );
 }

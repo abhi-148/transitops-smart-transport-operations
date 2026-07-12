@@ -66,3 +66,39 @@ VALUES(?,?,?,?,?,'In Progress')`,
         });
 
 };
+// COMPLETE MAINTENANCE
+exports.completeMaintenance = (req, res) => {
+  const maintenanceId = req.params.id;
+
+  db.query(
+    "SELECT * FROM maintenance_logs WHERE id=?",
+    [maintenanceId],
+    (err, result) => {
+      if (err) return res.status(500).json(err);
+
+      if (result.length === 0) {
+        return res.status(404).json({
+          success: false,
+          message: "Maintenance Record Not Found",
+        });
+      }
+
+      const maintenance = result[0];
+
+      db.query(
+        "UPDATE maintenance_logs SET status='Completed' WHERE id=?",
+        [maintenanceId]
+      );
+
+      db.query(
+        "UPDATE vehicles SET status='Available' WHERE id=?",
+        [maintenance.vehicle_id]
+      );
+
+      res.json({
+        success: true,
+        message: "Maintenance Completed Successfully",
+      });
+    }
+  );
+};

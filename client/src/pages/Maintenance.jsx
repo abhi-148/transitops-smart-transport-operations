@@ -47,14 +47,15 @@ function Maintenance() {
 
           <thead className="bg-indigo-600 text-white">
 
-            <tr>
-              <th className="p-4 text-left">Vehicle</th>
-              <th className="p-4 text-left">Type</th>
-              <th className="p-4 text-left">Description</th>
-              <th className="p-4 text-left">Cost</th>
-              <th className="p-4 text-left">Date</th>
-              <th className="p-4 text-left">Status</th>
-            </tr>
+          <tr>
+  <th className="p-4 text-left">Vehicle</th>
+  <th className="p-4 text-left">Type</th>
+  <th className="p-4 text-left">Description</th>
+  <th className="p-4 text-left">Cost</th>
+  <th className="p-4 text-left">Date</th>
+  <th className="p-4 text-left">Status</th>
+  <th className="p-4 text-center">Action</th>
+</tr>
 
           </thead>
 
@@ -63,7 +64,7 @@ function Maintenance() {
             {maintenance.length === 0 ? (
 
               <tr>
-                <td colSpan="6" className="text-center py-8">
+                <td colSpan="7" className="text-center py-8">
                   No Maintenance Records
                 </td>
               </tr>
@@ -104,6 +105,41 @@ function Maintenance() {
                     </span>
 
                   </td>
+
+                  <td className="p-4 text-center">
+
+  {item.status === "In Progress" && (
+
+    <button
+      onClick={async () => {
+
+        try {
+
+          await api.put(`/maintenance/${item.id}/complete`);
+
+          alert("Maintenance Completed");
+
+          fetchMaintenance();
+
+        } catch (err) {
+
+          console.log(err);
+
+        }
+
+      }}
+
+      className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
+
+    >
+
+      Complete
+
+    </button>
+
+  )}
+
+</td>
 
                 </tr>
 

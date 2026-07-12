@@ -9,6 +9,8 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 
+const role = localStorage.getItem("role");
+
 function Sidebar() {
   return (
     <div className="w-64 bg-indigo-700 text-white min-h-screen p-6">
@@ -19,29 +21,54 @@ function Sidebar() {
           <FaTachometerAlt /> Dashboard
         </Link>
 
-        <Link className="flex items-center gap-3 hover:text-yellow-300" to="/vehicles">
-          <FaTruck /> Vehicles
-        </Link>
+        {(role === "Admin" || role === "Fleet Manager") && (
+  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/vehicles">
+    <FaTruck /> Vehicles
+  </Link>
+)}
 
-        <Link className="flex items-center gap-3 hover:text-yellow-300" to="/drivers">
-          <FaUserTie /> Drivers
-        </Link>
+       {(role === "Admin" || role === "Fleet Manager") && (
+  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/drivers">
+    <FaUserTie /> Drivers
+  </Link>
+)}
 
-        <Link className="flex items-center gap-3 hover:text-yellow-300" to="/trips">
-          <FaRoute /> Trips
-        </Link>
+      {(role === "Admin" || role === "Fleet Manager") && (
+  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/trips">
+    <FaRoute /> Trips
+  </Link>
+)}
 
-        <Link className="flex items-center gap-3 hover:text-yellow-300" to="/maintenance">
-          <FaTools /> Maintenance
-        </Link>
+       {(role === "Admin" || role === "Safety Officer") && (
+  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/maintenance">
+    <FaTools /> Maintenance
+  </Link>
+)}
 
-        <Link className="flex items-center gap-3 hover:text-yellow-300" to="/expenses">
-          <FaMoneyBillWave /> Expenses
-        </Link>
+       {(role === "Admin" || role === "Financial Analyst") && (
+  <Link className="flex items-center gap-3 hover:text-yellow-300" to="/expenses">
+    <FaMoneyBillWave /> Expenses
+  </Link>
+)}
 
-        <button className="flex items-center gap-3 mt-8 hover:text-red-300">
-          <FaSignOutAlt /> Logout
-        </button>
+   {(role === "Admin" || role === "Financial Analyst") && (
+  <Link
+    className="flex items-center gap-3 hover:text-yellow-300"
+    to="/reports"
+  >
+    📊 Reports
+  </Link>
+)}
+
+        <button
+  onClick={() => {
+    localStorage.clear();
+    window.location.href = "/";
+  }}
+  className="flex items-center gap-3 mt-8 hover:text-red-300"
+>
+  <FaSignOutAlt /> Logout
+</button>
       </nav>
     </div>
   );
