@@ -73,6 +73,18 @@ function Dashboard() {
         />
 
         <DashboardCard
+  icon="🚚"
+  title="Available Vehicles"
+  value={dashboardData.availableVehicles}
+/>
+
+<DashboardCard
+  icon="👨"
+  title="Drivers On Duty"
+  value={dashboardData.driversOnDuty}
+/>
+
+        <DashboardCard
           title="Maintenance"
           value={dashboardData.maintenanceVehicles}
         />

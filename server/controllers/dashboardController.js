@@ -4,17 +4,31 @@ exports.getDashboardStats = async (req, res) => {
 
     try {
 
-        const queries = {
-            totalVehicles: "SELECT COUNT(*) AS total FROM vehicles",
-            totalDrivers: "SELECT COUNT(*) AS total FROM drivers",
-            activeTrips: "SELECT COUNT(*) AS total FROM trips WHERE status='In Progress'",
-            maintenanceVehicles:
-                "SELECT COUNT(*) AS total FROM vehicles WHERE status='Maintenance'",
-            fuelLogs: "SELECT COUNT(*) AS total FROM fuel_logs",
-            totalExpenses:
-                "SELECT IFNULL(SUM(amount),0) AS total FROM expenses",
-        };
+       const queries = {
+    totalVehicles:
+        "SELECT COUNT(*) AS total FROM vehicles",
 
+    totalDrivers:
+        "SELECT COUNT(*) AS total FROM drivers",
+
+    activeTrips:
+        "SELECT COUNT(*) AS total FROM trips WHERE status='In Progress'",
+
+    availableVehicles:
+        "SELECT COUNT(*) AS total FROM vehicles WHERE status='Available'",
+
+    driversOnDuty:
+        "SELECT COUNT(*) AS total FROM drivers WHERE status='On Trip'",
+
+    maintenanceVehicles:
+        "SELECT COUNT(*) AS total FROM vehicles WHERE status='Maintenance'",
+
+    fuelLogs:
+        "SELECT COUNT(*) AS total FROM fuel_logs",
+
+    totalExpenses:
+        "SELECT IFNULL(SUM(amount),0) AS total FROM expenses",
+};
         const result = {};
 
         for (const key in queries) {

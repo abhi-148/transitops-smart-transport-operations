@@ -7,6 +7,7 @@ import Drivers from "./pages/Drivers";
 import Trips from "./pages/Trips";
 import Maintenance from "./pages/Maintenance";
 import Expenses from "./pages/Expenses";
+import FuelLogs from "./pages/FuelLogs";
 import Reports from "./pages/Reports";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -72,6 +73,14 @@ function App() {
   element={
     <ProtectedRoute>
       <Expenses />
+    </ProtectedRoute>
+  }
+/>
+<Route
+  path="/fuel"
+  element={
+    <ProtectedRoute>
+      <FuelLogs />
     </ProtectedRoute>
   }
 />

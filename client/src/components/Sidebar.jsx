@@ -6,6 +6,7 @@ import {
   FaRoute,
   FaTools,
   FaMoneyBillWave,
+  FaGasPump,
   FaSignOutAlt,
 } from "react-icons/fa";
 
@@ -50,6 +51,13 @@ function Sidebar() {
     <FaMoneyBillWave /> Expenses
   </Link>
 )}
+
+<Link
+  className="flex items-center gap-3 hover:text-yellow-300"
+  to="/fuel"
+>
+  <FaGasPump /> Fuel Logs
+</Link>
 
    {(role === "Admin" || role === "Financial Analyst") && (
   <Link

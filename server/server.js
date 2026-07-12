@@ -8,6 +8,8 @@ const tripRoutes=require("./routes/tripRoutes");
 const maintenanceRoutes=require("./routes/maintenanceRoutes");
 const expenseRoutes = require("./routes/expenseRoutes");
 const reportRoutes = require("./routes/reportRoutes");
+const fuelRoutes = require("./routes/fuelRoutes");
+const emailRoutes = require("./routes/emailRoutes");
 const cors = require("cors");
 require("dotenv").config();
 
@@ -26,6 +28,8 @@ app.use("/api/trips",tripRoutes);
 app.use("/api/maintenance",maintenanceRoutes);
 app.use("/api/expenses", expenseRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/fuel", fuelRoutes);
+app.use("/api/email", emailRoutes);
 app.get("/", (req, res) => {
   res.send("🚛 TransitOps Backend Running Successfully...");
 });
