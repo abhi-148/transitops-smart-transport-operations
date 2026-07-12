@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
+import AddDriverModal from "../components/AddDriverModal";
+import Loading from "../components/Loading";
 import api from "../services/api";
 
 function Drivers() {
   const [drivers, setDrivers] = useState([]);
+  const [openModal, setOpenModal] = useState(false);
 
   useEffect(() => {
     fetchDrivers();
@@ -25,7 +28,10 @@ function Drivers() {
           Driver Management
         </h1>
 
-        <button className="bg-indigo-600 text-white px-5 py-3 rounded-lg">
+        <button
+          className="bg-indigo-600 text-white px-5 py-3 rounded-lg"
+          onClick={() => setOpenModal(true)}
+        >
           + Add Driver
         </button>
       </div>
@@ -74,6 +80,12 @@ function Drivers() {
         </table>
 
       </div>
+
+      <AddDriverModal
+  open={openModal}
+  onClose={() => setOpenModal(false)}
+  onSuccess={fetchDrivers}
+/>
 
     </MainLayout>
   );

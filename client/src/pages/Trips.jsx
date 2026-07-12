@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import AddTripModal from "../components/AddTripModal";
+import Loading from "../components/Loading";
 import api from "../services/api";
 
 function Trips() {

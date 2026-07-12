@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import DashboardCard from "../components/DashboardCard";
+import VehicleStatusChart from "../components/charts/VehicleStatusChart";
+import ExpenseChart from "../components/charts/ExpenseChart";
+import FleetUtilization from "../components/charts/FleetUtilization";
 import api from "../services/api";
 
 function Dashboard() {
@@ -13,21 +16,39 @@ function Dashboard() {
     totalExpenses: 0,
   });
 
+  const [chartData, setChartData] = useState({
+  available: 0,
+  onTrip: 0,
+  maintenance: 0,
+  fuel: 0,
+  maintenanceExpense: 0,
+  other: 0,
+});
+
   useEffect(() => {
-    const fetchDashboardData = async () => {
-      try {
-        const response = await api.get("/dashboard/stats");
+  const fetchDashboardData = async () => {
+    try {
+      const response = await api.get("/dashboard/stats");
 
-        if (response.data.success) {
-          setDashboardData(response.data.data);
-        }
-      } catch (error) {
-        console.error("Dashboard Error:", error);
+      if (response.data.success) {
+        setDashboardData(response.data.data);
       }
-    };
 
-    fetchDashboardData();
-  }, []);
+      const chartRes = await api.get("/reports/charts");
+
+      if (chartRes.data.success) {
+        setChartData(chartRes.data.data);
+      }
+
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  fetchDashboardData();
+}, []);
+
+  
 
   return (
     <MainLayout>
@@ -66,6 +87,28 @@ function Dashboard() {
           value={`₹${dashboardData.totalExpenses}`}
         />
       </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+
+  <VehicleStatusChart
+    data={chartData}
+  />
+
+  <FleetUtilization
+    data={chartData}
+  />
+
+</div>
+
+<div className="mt-8">
+
+  <ExpenseChart
+    data={chartData}
+  />
+
+</div> 
+
+
     </MainLayout>
   );
 }

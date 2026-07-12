@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { toast } from "react-toastify";
 import api from "../services/api";
 
 function AddVehicleModal({ open, onClose, onSuccess }) {
@@ -27,13 +28,13 @@ function AddVehicleModal({ open, onClose, onSuccess }) {
     try {
       await api.post("/vehicles", formData);
 
-      alert("Vehicle Added Successfully");
+     toast.success("Vehicle Added Successfully");
 
       onSuccess();
 
       onClose();
     } catch (err) {
-      alert("Error adding vehicle");
+      toast.error("Error adding vehicle");
       console.log(err);
     }
   };

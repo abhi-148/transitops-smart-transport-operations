@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import AddExpenseModal from "../components/AddExpenseModal";
+import Loading from "../components/Loading";
 import api from "../services/api";
 
 function Expenses() {

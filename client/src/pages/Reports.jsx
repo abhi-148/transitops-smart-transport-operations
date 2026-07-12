@@ -22,40 +22,77 @@ function Reports() {
 
     <MainLayout>
 
-      <h1 className="text-3xl font-bold mb-6">
+     <div className="flex justify-between items-center mb-6">
 
-        Reports Dashboard
+  <h1 className="text-3xl font-bold">
+    Reports Dashboard
+  </h1>
 
-      </h1>
+  <button
+    onClick={() => {
+      const csv =
+`Vehicles,Drivers,Trips,Maintenance,Expenses,Fuel Logs
+${data.totalVehicles},
+${data.totalDrivers},
+${data.activeTrips},
+${data.maintenanceVehicles},
+${data.totalExpense},
+${data.fuelLogs}`;
+
+      const blob = new Blob([csv], {
+        type: "text/csv",
+      });
+
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = "TransitOps_Report.csv";
+
+      a.click();
+    }}
+    className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg"
+  >
+    Export CSV
+  </button>
+
+</div>
 
       <div className="grid grid-cols-3 gap-6">
 
-        <DashboardCard
-          title="Vehicles"
-          value={data.totalVehicles}
-        />
+       <DashboardCard
+  icon="🚚"
+  title="Vehicles"
+  value={data.totalVehicles}
+/>
 
         <DashboardCard
+          icon="👨‍💼"
           title="Drivers"
           value={data.totalDrivers}
         />
 
         <DashboardCard
+          icon="🚗"
           title="Trips"
           value={data.activeTrips}
         />
 
         <DashboardCard
+          icon="🔧"
           title="Maintenance"
           value={data.maintenanceVehicles}
         />
 
         <DashboardCard
+          icon="💰"
           title="Expenses"
           value={`₹${data.totalExpense}`}
         />
 
         <DashboardCard
+          icon="⛽"
           title="Fuel Logs"
           value={data.fuelLogs}
         />

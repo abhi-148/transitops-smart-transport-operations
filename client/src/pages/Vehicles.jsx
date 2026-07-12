@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import MainLayout from "../layouts/MainLayout";
 import AddVehicleModal from "../components/AddVehicleModal";
+import Loading from "../components/Loading";
 import api from "../services/api";
 
 function Vehicles() {
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
+const [statusFilter, setStatusFilter] = useState("All");
  const [openModal, setOpenModal] = useState(false);
 
   useEffect(() => {
@@ -35,6 +38,29 @@ function Vehicles() {
             Manage your fleet vehicles
           </p>
         </div>
+
+        <div className="bg-white rounded-xl shadow p-4 mb-6 flex flex-col md:flex-row gap-4">
+
+  <input
+    type="text"
+    placeholder="Search Registration..."
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+    className="border rounded-lg px-4 py-2 flex-1"
+  />
+
+  <select
+    value={statusFilter}
+    onChange={(e) => setStatusFilter(e.target.value)}
+    className="border rounded-lg px-4 py-2 w-52"
+  >
+    <option value="All">All Status</option>
+    <option value="Available">Available</option>
+    <option value="On Trip">On Trip</option>
+    <option value="Maintenance">Maintenance</option>
+  </select>
+
+</div>
 
        <button
   onClick={() => setOpenModal(true)}
@@ -68,7 +94,7 @@ function Vehicles() {
 
               <tr>
                 <td colSpan="7" className="text-center py-10">
-                  Loading...
+                  <Loading />
                 </td>
               </tr>
 
@@ -82,7 +108,23 @@ function Vehicles() {
 
             ) : (
 
-              vehicles.map((vehicle) => (
+             vehicles
+  .filter((vehicle) => {
+
+    const searchMatch =
+      vehicle.registration_number
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+    const statusMatch =
+      statusFilter === "All"
+        ? true
+        : vehicle.status === statusFilter;
+
+    return searchMatch && statusMatch;
+
+  })
+  .map((vehicle) => (
 
                 <tr
                   key={vehicle.id}

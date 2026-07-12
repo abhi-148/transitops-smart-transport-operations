@@ -49,7 +49,7 @@ function AddTripModal({ open, onClose, onSuccess }) {
     try {
       await api.post("/trips", formData);
 
-      alert("Trip Created Successfully");
+    toast.success("Trip Created Successfully");
 
       onSuccess();
 
@@ -67,7 +67,7 @@ function AddTripModal({ open, onClose, onSuccess }) {
 
     } catch (err) {
       console.log(err);
-      alert("Unable to create trip");
+      toast.error("Unable to create trip");
     }
   };
 

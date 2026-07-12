@@ -58,7 +58,7 @@ function AddMaintenanceModal({
         formData
       );
 
-      alert("Maintenance Started");
+      toast.success("Maintenance Started");
 
       onSuccess();
 
@@ -70,7 +70,7 @@ function AddMaintenanceModal({
 
       console.log(err);
 
-      alert("Something went wrong");
+      toast.error("Something went wrong");
 
     }
 

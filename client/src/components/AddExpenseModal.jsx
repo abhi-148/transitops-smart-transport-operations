@@ -54,7 +54,7 @@ function AddExpenseModal({
         formData
       );
 
-      alert("Expense Added Successfully");
+      toast.success("Expense Added Successfully");
 
       onSuccess();
 
@@ -72,7 +72,7 @@ function AddExpenseModal({
 
       console.log(err);
 
-      alert("Unable to Add Expense");
+      toast.error("Unable to Add Expense");
 
     }
 
